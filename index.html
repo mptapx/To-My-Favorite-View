@@ -89,98 +89,225 @@ button {
 .cover-subtitle {
   font-size: 13px;
   color: var(--muted);
-  margin-bottom: 65px;
+  margin-bottom: 35px;
 }
 
-/* ENVELOPE */
+/* VOLUME NOTIFICATION */
+
+.volume-note {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--dark-rose);
+  margin-bottom: 28px;
+  animation: gentleAppear 1.5s ease both;
+  letter-spacing: .2px;
+}
+
+@keyframes gentleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 3D ENVELOPE */
 
 .envelope-wrapper {
   width: 280px;
   height: 180px;
   position: relative;
-  margin: 0 auto 45px;
-  perspective: 1000px;
+  margin: 20px auto 45px;
+  perspective: 1100px;
   cursor: pointer;
+  filter: drop-shadow(0 18px 18px rgba(100,70,65,.13));
+  transition: transform .4s ease;
+}
+
+.envelope-wrapper:hover {
+  transform: translateY(-4px);
 }
 
 .envelope {
   width: 100%;
   height: 100%;
   position: relative;
-  background: #e7d6cc;
-  border-radius: 3px;
-  box-shadow: 0 12px 35px rgba(100,70,65,.12);
+  transform-style: preserve-3d;
+  border-radius: 4px;
 }
 
-.envelope::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  border-left: 140px solid #eee0d7;
-  border-right: 140px solid #eee0d7;
-  border-top: 100px solid transparent;
-  z-index: 3;
-}
+/* Back of envelope */
 
-.envelope::after {
-  content: "";
+.envelope-back {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg,#e9d9d0,#dfc9c0);
-  clip-path: polygon(0 0,50% 60%,100% 0);
-  transform-origin: top;
-  transition: transform .8s ease;
-  z-index: 4;
+  background: linear-gradient(
+    145deg,
+    #f0e2d9,
+    #ddc8bd
+  );
+  border-radius: 4px;
+  z-index: 1;
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.6),
+    inset 0 -4px 8px rgba(120,85,75,.08);
 }
 
-.envelope.open::after {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
+/* Letter inside */
 
 .letter-inside {
   position: absolute;
-  background: #fffdf9;
+  background: linear-gradient(
+    145deg,
+    #fffefa,
+    #f8f1e9
+  );
   width: 82%;
-  height: 140px;
+  height: 145px;
   left: 9%;
-  bottom: 8px;
+  bottom: 5px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  font-family: 'Playfair Display',serif;
+  padding-top: 32px;
+  font-family: 'Playfair Display', serif;
   font-size: 20px;
   color: var(--dark-rose);
-  transition: transform 1s ease .4s;
+  border: 1px solid #eee5dc;
+  box-shadow: 0 3px 12px rgba(90,60,50,.12);
+  transition:
+    transform 1.15s cubic-bezier(.2,.75,.25,1) .35s;
   z-index: 2;
 }
 
 .envelope.open .letter-inside {
-  transform: translateY(-105px);
+  transform: translateY(-125px);
 }
+
+/* Front envelope folds */
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    #ead9cf,
+    #dfc9be
+  );
+  clip-path: polygon(
+    0 0,
+    50% 59%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  z-index: 4;
+  transition: opacity .5s ease .7s;
+  box-shadow: inset 0 2px 5px rgba(255,255,255,.25);
+}
+
+/* Left and right folds */
+
+.envelope-fold-left,
+.envelope-fold-right {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope-fold-left {
+  background: linear-gradient(
+    135deg,
+    #f0e1d8,
+    #e6d3c9
+  );
+  clip-path: polygon(0 0, 50% 59%, 0 100%);
+}
+
+.envelope-fold-right {
+  background: linear-gradient(
+    225deg,
+    #ead9d0,
+    #ddc7bd
+  );
+  clip-path: polygon(100% 0, 50% 59%, 100% 100%);
+}
+
+/* Opening flap */
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    #f3e5dc,
+    #ddc5ba
+  );
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 62%
+  );
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition:
+    transform 1s cubic-bezier(.4,0,.2,1);
+  backface-visibility: visible;
+  z-index: 6;
+  filter: drop-shadow(0 3px 3px rgba(90,60,50,.1));
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+/* Envelope opening state */
+
+.envelope.open .envelope-front {
+  opacity: .12;
+  transition: opacity .5s ease .75s;
+}
+
+.envelope.open .heart-seal {
+  opacity: 0;
+  transform: translate(-50%, -10px) scale(.7);
+}
+
+/* Heart seal */
 
 .heart-seal {
   position: absolute;
-  top: 67px;
+  top: 66px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 5;
-  width: 38px;
-  height: 38px;
-  background: var(--rose);
+  z-index: 7;
+  width: 39px;
+  height: 39px;
+  background: linear-gradient(
+    145deg,
+    #d6a0a0,
+    #b97980
+  );
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 17px;
-  transition: opacity .4s;
+  font-size: 19px;
+  box-shadow:
+    0 4px 9px rgba(100,55,55,.2),
+    inset 0 2px 3px rgba(255,255,255,.35);
+  transition:
+    opacity .4s ease,
+    transform .5s ease;
 }
 
-.envelope.open .heart-seal {
-  opacity: 0;
-}
+/* Envelope hint */
 
 .open-hint {
   font-size: 12px;
@@ -271,16 +398,14 @@ button {
 }
 
 .letter-top h1 {
-  font-family: 'Playfair Display',serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 400;
   font-size: clamp(27px,6vw,36px);
   color: var(--dark-rose);
 }
 
-/* PERSONAL DEDICATION */
-
 .dedication {
-  font-family: 'Playfair Display',serif;
+  font-family: 'Playfair Display', serif;
   font-style: italic;
   font-size: 17px;
   color: var(--muted);
@@ -305,7 +430,7 @@ button {
 
 .signature {
   margin-top: 35px;
-  font-family: 'Playfair Display',serif;
+  font-family: 'Playfair Display', serif;
   font-style: italic;
   font-size: 19px;
   color: var(--dark-rose);
@@ -332,7 +457,7 @@ button {
 }
 
 .playlist-container h1 {
-  font-family: 'Playfair Display',serif;
+  font-family: 'Playfair Display', serif;
   font-size: clamp(32px,7vw,42px);
   font-weight: 400;
   margin-bottom: 15px;
@@ -370,7 +495,7 @@ button {
 }
 
 .playlist-note {
-  font-family: 'Playfair Display',serif;
+  font-family: 'Playfair Display', serif;
   font-style: italic;
   font-size: 17px;
   color: var(--dark-rose);
@@ -384,10 +509,16 @@ button {
   letter-spacing: 1px;
 }
 
+/* MOBILE */
+
 @media(max-width:480px) {
   .envelope-wrapper {
     transform: scale(.9);
     margin-bottom: 30px;
+  }
+
+  .envelope-wrapper:hover {
+    transform: scale(.9);
   }
 
   .letter-container {
@@ -397,6 +528,17 @@ button {
   .letter-body p {
     font-size: 13.5px;
     line-height: 1.95;
+  }
+
+  .volume-note {
+    font-size: 13px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -435,11 +577,31 @@ button {
       Some things are better shared through a letter.
     </p>
 
+    <p class="volume-note">
+      ♪ Turn your volume up. This one's for you. ♡
+    </p>
+
     <div class="envelope-wrapper" onclick="openEnvelope()">
+
       <div class="envelope" id="envelope">
-        <div class="letter-inside">For you ♡</div>
+
+        <div class="envelope-back"></div>
+
+        <div class="letter-inside">
+          For you ♡
+        </div>
+
+        <div class="envelope-fold-left"></div>
+        <div class="envelope-fold-right"></div>
+
+        <div class="envelope-front"></div>
+
+        <div class="envelope-flap"></div>
+
         <div class="heart-seal">♡</div>
+
       </div>
+
     </div>
 
     <p class="open-hint" id="openHint">
@@ -496,10 +658,9 @@ button {
         Maybe those were just my insecurities talking, but they were real to me. And I guess that's one of the reasons I admired you from afar instead of finding the courage to be closer.
       </p>
 
-	<p>
+      <p>
         And if you're open to it, I'd still love to ask you out on an actual date. Just the two of us, spending time together, talking about anything and everything, taking pictures, sharing little moments, and maybe finally doing some of the things I once only imagined. I'd love to hold your hand, give you a hug, and simply enjoy your company. No expectations or pressure. I'd just be happy to have that chance with you.
       </p>
-
 
       <p>
         I know that not every feeling has to be returned, and I understand that your story might lead you somewhere different from where I once imagined. I won't pretend that it doesn't hurt, because it does. But even with all these feelings, I respect that your happiness and your choices are yours to make.
@@ -683,7 +844,7 @@ function openEnvelope() {
 
   setTimeout(() => {
     showPage('letter');
-  }, 1500);
+  }, 1800);
 
 }
 
